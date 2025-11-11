@@ -1,11 +1,11 @@
-import ListPeople from './components/ListPeople'
 import './App.css'
-
+import ListPeople from './components/ListPeople'
+import Tabla from './components/Tabla'
 function App() {
 
   return (
     <>
-       <ListPeople />      
+      <Tabla></Tabla>
     </>
   )
 }
