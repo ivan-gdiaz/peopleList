@@ -7,8 +7,7 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 
-import React, { useState, useEffect } from 'react';
-import axios from 'axios'
+import React from 'react';
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [`&.${tableCellClasses.head}`]: {
@@ -30,30 +29,14 @@ const StyledTableRow = styled(TableRow)(({ theme }) => ({
   },
 }));
 
-export default function CustomizedTables() {
-  const [people, setPeople] = useState([]);
-  
-  useEffect(() => {
-          axios.get('https://jsonplaceholder.typicode.com/users', 
-              {
-                  headers:  {
-                      "Cache-Control": "no-cache",
-                      "Content-Type": "application/x-www-form-urlencoded",
-                      "Access-Control-Allow-Origin": "*",
-                      "Access-Control-Allow-Methods": "GET,POST,OPTIONS,DELETE,PUT"
-                  }
-              }
-              ).then((res) => {
-                  setPeople(res.data);
-              },[])
-      });
-
+export default function CustomizedTable({ people }) {
   return (
     <TableContainer component={Paper}>
       <Table sx={{ minWidth: 700 }} aria-label="customized table">
         <TableHead>
           <TableRow>
-            <StyledTableCell>Name </StyledTableCell>
+            <StyledTableCell>ID</StyledTableCell>
+            <StyledTableCell align="right">Name </StyledTableCell>
             <StyledTableCell align="right">Username</StyledTableCell>
             <StyledTableCell align="right">Email&nbsp;</StyledTableCell>
             <StyledTableCell align="right">Address&nbsp;</StyledTableCell>
@@ -63,6 +46,7 @@ export default function CustomizedTables() {
         <TableBody>
           {people.map((person) => (
             <StyledTableRow key={person.id}>
+              <StyledTableCell component="th" scope="row">{person.id}</StyledTableCell>
               <StyledTableCell align="right">{person.name}</StyledTableCell>
               <StyledTableCell align="right">{person.username}</StyledTableCell>
               <StyledTableCell align="right">{person.email}</StyledTableCell>
